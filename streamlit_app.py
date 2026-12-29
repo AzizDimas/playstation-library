@@ -155,7 +155,10 @@ def load_psn_assets(game_rows):
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = [pool.submit(find_psn_match, row) for row in game_rows]
         for row, future in zip(game_rows, futures):
-            game_id, image_url, official_name, status = future.result()
+            try:
+                game_id, image_url, official_name, status = future.result()
+            except Exception:
+                game_id, image_url, official_name, status = row[0], "", "", "network"
             if image_url:
                 images[game_id] = image_url
             elif status == "network":
