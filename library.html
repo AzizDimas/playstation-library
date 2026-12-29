@@ -56,7 +56,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 18px;font-weight:7
 <select id="ge" aria-label="Genre"><option value="">Semua genre</option></select>
 <select id="so" aria-label="Urutkan"><option value="az">Judul A–Z</option><option value="za">Judul Z–A</option><option value="pl">Pemain lokal terbanyak</option></select>
 <button class="btn go" id="rnd">Pilih acak</button>
-<button class="btn" id="api">Cover dari API</button><label class="btn" id="bulk" hidden>Unggah cover<input id="files" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;flex:none;padding:0"></label>
+<label class="btn" id="bulk" hidden>Unggah cover<input id="files" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;flex:none;padding:0"></label>
 </div>
 <p class="say" id="say" aria-live="polite"></p>
 <div class="grid" id="grid"></div><p class="say" id="credit" hidden>Data dan gambar dari <a href="https://rawg.io" style="color:var(--acc)">RAWG</a></p></main>
@@ -357,13 +357,13 @@ $('undo').onclick=()=>{const g=cur;delete cov[g.id];show(g);draw();keep(g)};
 $('files').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let ok=0;const miss=[];
 for(const[i,f]of fs.entries()){$('say').hidden=false;$('say').textContent=`Mengunggah ${i+1} dari ${fs.length}…`;const k=nice(f.name.replace(/\.[^.]+$/,'')),g=G.find(g=>nice(g.t)===k)||(c=>c.length===1?c[0]:null)(G.filter(g=>k.length>3&&nice(g.t).startsWith(k)));try{if(!g)throw 0;await put(g,f);ok++}catch{miss.push(f.name)}}
 note=`${ok} cover terpasang.`+(miss.length?` Tidak terpasang: ${miss.join(', ')}. Samakan nama file dengan judul game.`:'');draw()};
-for(const[id,d]of Object.entries(local()))apply(id,d);for(const[id,u]of Object.entries(window.COV))if(/^https:\/\//.test(u))cov[id]=u;route();$('api').hidden=true;
+for(const[id,d]of Object.entries(local()))apply(id,d);for(const[id,u]of Object.entries(window.COV))if(/^https:\/\//.test(u))cov[id]=u;route();
 /* ---------- cover dari API ---------- */
 let conf={as:'rawg',au:'',ak:''},stop=true;try{conf={...conf,...JSON.parse(localStorage.pslapi||'{}')}}catch{}
 const src=()=>{const own=$('as').value==='own';$('ul').hidden=!own;
 $('ap').innerHTML=own?'Isi URL dengan {title}, {platform}, dan {key} sebagai pengganti. API harus membalas link gambar https (JSON atau teks) dan mengizinkan akses dari browser (CORS).':'Buat key di <a href="https://rawg.io/apidocs" target="_blank" rel="noopener">rawg.io/apidocs</a>. RAWG memberi gambar utama game, bukan scan kotak. Key hanya disimpan di browser ini dan dikirim ke RAWG.'};
 $('as').onchange=src;
-$('api').onclick=()=>{for(const k in conf)$(k).value=conf[k];src();$('adlg').showModal()};
+if($('api'))$('api').onclick=()=>{for(const k in conf)$(k).value=conf[k];src();$('adlg').showModal()};
 $('ax').onclick=()=>$('adlg').close();$('stop').onclick=()=>{stop=true};
 const words=t=>new Set(nice(t).split(' ').filter(w=>!['the','of','and','s','edition'].includes(w)));
 const near=(a,b)=>{const x=words(a),y=words(b);let n=0;x.forEach(w=>y.has(w)&&n++);return n/Math.max(1,x.size+y.size-n)};
