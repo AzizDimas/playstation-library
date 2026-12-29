@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>PlayStation library</title>
+<meta name="claude:search" content="A PlayStation game library shown as a shelf of PS4 and PS5 disc cases. Can fill covers from an image API with the owner's own key. Browse My Games, installed games and PS Plus games, search and filter by platform, genre and local players, open a case for frame rates and player counts, or let it pick a random game. Bright blue header, illustrated covers. Also: game collection tracker, game catalog.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Cinzel:wght@800&family=Lilita+One&family=Teko:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d11);--ink:light-dark(#10131a,#f2f4f8);--dim:light-dark(#566070,#a3adbd);--line:light-dark(#d5dae3,#2b303b);--panel:light-dark(#f3f5f9,#171a21);--blue:#0a4fd0;--acc:light-dark(#0a4fd0,#7db0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--blue);color:#fff;padding-top:clamp(20px,3vw,36px)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 18px;font-weight:700}
+.tabs{display:flex;gap:4px}
+.tabs button{flex:0 1 210px;border:0;background:#0840aa;color:#fff;padding:10px 14px;text-align:left;border-radius:10px 10px 0 0;font-weight:600;line-height:1.2}
+.tabs b{display:block;font-size:clamp(24px,4vw,34px);line-height:1.1}
+.tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="w"><h1>PlayStation library</h1><div class="tabs" role="tablist" id="tabs"></div></div></header>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px 8px}
+.bar input,.bar select,.btn{height:46px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 12px}
+.bar input{flex:1 1 230px}.bar select{flex:1 1 130px;max-width:210px}
+.btn{font-weight:700;display:inline-flex;align-items:center;justify-content:center}.go{background:var(--blue);color:#fff;border-color:var(--blue)}
+.say{color:var(--dim);margin:6px 0 20px;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:26px 20px;padding-bottom:56px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.bar select{max-width:none;flex-basis:40%}.tabs button{padding:9px 10px;font-size:14px}}
+.card{border:0;background:none;padding:0;text-align:left;display:block;align-self:start}
+.card strong{display:block;margin-top:9px;line-height:1.25;font-weight:600}.card small{font-size:14px;color:var(--dim)}
+.pack{position:relative;display:block;aspect-ratio:135/170;container-type:inline-size}
+.case{position:absolute;inset:0;z-index:1;border-radius:4% 3% 3% 4%/3%;padding:2.6% 2.6% 2.6% 5%;display:flex;flex-direction:column;box-shadow:0 2px 3px #0004,0 8px 16px #0003;transition:transform .25s;background:linear-gradient(90deg,#083a9e 0 2%,#4d8df5 2.4% 3.2%,#0f51c9 4% 100%)}
+.p5 .case{background:linear-gradient(90deg,#6f9fd8 0 2%,#fff 2.4% 3.2%,#a9cbf2 4% 100%)}
+.p45 .case{background:linear-gradient(90deg,#083a9e 0 2%,#8bb8ff 2.4% 3.2%,#0f51c9 4% 50%,#a9cbf2 60%)}
+.top{display:flex;height:10.5%;flex:none;font:700 8.6cqw/1 Barlow,sans-serif}
+.top i{flex:1;font-style:normal;display:flex;align-items:center;padding-left:5%;letter-spacing:.02em}
+.i4{background:#0a45bd;color:#fff}.i5{background:#fff;color:#111}
+.art{position:relative;flex:1;overflow:hidden;display:block;background:#222}
+.art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ttl{position:absolute;inset:5% 5% auto;text-align:center;text-wrap:balance;line-height:1.02;color:#fff}
+.disc{position:absolute;top:14%;right:3%;width:88%;aspect-ratio:1;border-radius:50%;overflow:hidden;transition:transform .35s;box-shadow:0 2px 8px #0006;background:#ccc}
+.disc svg,.disc img{width:100%;height:100%;object-fit:cover;display:block}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 7%,#d9dee6 7.5% 17%,#9aa3b0 17.5% 18.5%,transparent 19%),conic-gradient(#fff5,#fff0 12% 38%,#fff6 50%,#fff0 62% 88%,#fff5)}
+@media(hover:hover){.card:hover .case{transform:translateX(-3%)}.card:hover .disc{transform:translateX(13%)}}
+.none{padding:40px 0 80px;color:var(--dim)}
+</style>
+<main class="w"><div class="bar">
+<input id="q" type="search" placeholder="Cari judul game" aria-label="Cari judul game">
+<select id="pf" aria-label="Platform"><option value="">Semua platform</option><option value="4">Main di PS4</option><option value="5">Main di PS5</option><option value="45">PS4 + PS5</option></select>
+<select id="pl" aria-label="Pemain lokal"><option value="1">Semua pemain</option><option value="2">2+ pemain lokal</option><option value="4">4+ pemain lokal</option><option value="6">6+ pemain lokal</option></select>
+<select id="ge" aria-label="Genre"><option value="">Semua genre</option></select>
+<select id="so" aria-label="Urutkan"><option value="az">Judul A–Z</option><option value="za">Judul Z–A</option><option value="pl">Pemain lokal terbanyak</option></select>
+<button class="btn go" id="rnd">Pilih acak</button>
+<button class="btn" id="api">Cover dari API</button><label class="btn" id="bulk" hidden>Unggah cover<input id="files" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;flex:none;padding:0"></label>
+</div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="grid" id="grid"></div><p class="say" id="credit" hidden>Data dan gambar dari <a href="https://rawg.io" style="color:var(--acc)">RAWG</a></p></main>
+<style>
+dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#000a}
+.in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding:24px}
+.open{padding-right:22%;align-self:start}.open .disc{transform:translateX(32%)}
+h2{font-size:28px;line-height:1.1;margin:0 48px 12px 0}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;margin:0 0 16px}dt{color:var(--dim)}dd{margin:0;font-weight:600}
+.tg label{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--line);font-weight:600}.tg input{width:22px;height:22px;accent-color:var(--blue)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);font-size:24px;line-height:1}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#msg{color:var(--dim);font-size:14px;margin:8px 0 0}
+@media(max-width:560px){.in{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}.open{width:66%;margin:auto}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><button class="x" id="x" aria-label="Tutup">×</button><div class="in"><div class="open" id="dc"></div><div>
+<h2 id="dt"></h2><dl id="dl"></dl>
+<div class="tg"><label><input type="checkbox" id="c-own">My Games</label><label><input type="checkbox" id="c-ins">Terinstal</label><label><input type="checkbox" id="c-plus">PS Plus</label></div>
+<div class="act"><button class="btn go" id="again" hidden>Acak lagi</button><label class="btn" id="one" hidden>Ganti cover<input id="file" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="btn" id="undo" hidden>Pakai cover bawaan</button></div><p id="msg" aria-live="polite"></p>
+</div></div></dialog>
+<style>
+#adlg{width:min(520px,calc(100vw - 24px))}#adlg form{padding:24px;display:grid;gap:14px}#adlg h2{margin-bottom:0}
+#adlg label{display:grid;gap:4px;font-weight:600}#adlg input,#adlg select{height:46px;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 12px;font-weight:500}
+#adlg p{margin:0;color:var(--dim);font-size:14px;overflow-wrap:anywhere}#adlg a{color:var(--acc)}#adlg progress{width:100%;accent-color:var(--blue)}
+</style>
+<dialog id="adlg" aria-labelledby="ah"><button class="x" id="ax" aria-label="Tutup">×</button><form id="af">
+<h2 id="ah">Cover dari API</h2>
+<label>Sumber<select id="as"><option value="rawg">RAWG</option><option value="own">API lain (URL sendiri)</option></select></label>
+<label id="ul" hidden>URL API<input id="au" type="text" inputmode="url" autocomplete="off" placeholder="https://contoh.com/cover?judul={title}&amp;key={key}"></label>
+<label>API key<input id="ak" type="password" autocomplete="off" spellcheck="false"></label>
+<p id="ap"></p>
+<progress id="ag" max="1" value="0" hidden></progress><p id="am" aria-live="polite"></p>
+<div class="act"><button class="btn go" id="run">Ambil cover</button><button class="btn" type="button" id="stop" hidden>Berhenti</button><button class="btn" type="button" id="wipe">Hapus key dan cover API</button></div>
+</form></dialog>
+<script>window.COV=/*COVERS*/{};</script>
+<script>
+{
+const G=[
+{"t":"A Space for the Unbound","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Adventure","m":"space","id":"a-space-for-the-unbound","plus":1},
+{"t":"A Way Out","p":"4","l":2,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action Adventure","m":"city","id":"a-way-out","plus":0},
+{"t":"Ace Combat 7","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Flight Combat","m":"sky","id":"ace-combat-7","plus":1},
+{"t":"All Star Fruit Racing","p":"4","l":4,"o":8,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Racing","m":"race","id":"all-star-fruit-racing","plus":0},
+{"t":"Anno 1800","p":"5","l":1,"o":16,"a":"","b":"60 FPS","n":"","own":1,"ins":1,"g":"RTS / City-Building","m":"city","id":"anno-1800","plus":0},
+{"t":"AO Tennis 2","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Sports / Tennis","m":"ball","id":"ao-tennis-2","plus":1},
+{"t":"ARK: Survival Evolved","p":"4","l":2,"o":70,"a":"25–30 FPS (drop sering)","b":"60 FPS (lebih stabil)","n":"","own":1,"ins":1,"g":"Action","m":"peak","id":"ark-survival-evolved","plus":0},
+{"t":"Assassin's Creed IV: Black Flag","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"sea","id":"assassin-s-creed-iv-black-flag","plus":1},
+{"t":"Assassin's Creed Odyssey","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"sea","id":"assassin-s-creed-odyssey","plus":1},
+{"t":"Assassin's Creed Origins","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS (patch)","n":"","own":1,"ins":0,"g":"Action Adventure","m":"desert","id":"assassin-s-creed-origins","plus":0},
+{"t":"Assassin's Creed Syndicate","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS (patch)","n":"","own":1,"ins":0,"g":"Action Adventure","m":"city","id":"assassin-s-creed-syndicate","plus":0},
+{"t":"Assassin's Creed Unity","p":"4","l":1,"o":4,"a":"30 FPS","b":"60 FPS (boost, unlocked)","n":"","own":1,"ins":0,"g":"Action Adventure","m":"city","id":"assassin-s-creed-unity","plus":0},
+{"t":"Astro Bot","p":"5","l":1,"o":0,"a":"","b":"60 FPS","n":"","own":1,"ins":1,"g":"Platformer","m":"space","id":"astro-bot","plus":0},
+{"t":"Astro's Playroom","p":"5","l":1,"o":0,"a":"","b":"60 FPS","n":"","own":1,"ins":1,"g":"Platformer","m":"space","id":"astro-s-playroom","plus":0},
+{"t":"Atelier Ryza 3","p":"5","l":1,"o":0,"a":"","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action RPG","m":"sword","id":"atelier-ryza-3","plus":0},
+{"t":"Back 4 Blood","p":"45","l":1,"o":8,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"FPS","m":"horror","id":"back-4-blood","plus":0},
+{"t":"Bloodborne","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action RPG / Soulslike","m":"horror","id":"bloodborne","plus":1},
+{"t":"Borderlands 3","p":"45","l":2,"o":4,"a":"30 FPS","b":"60–120 FPS (performance mode)","n":"","own":1,"ins":0,"g":"FPS","m":"space","id":"borderlands-3","plus":0},
+{"t":"Borderlands: Game of the Year Edition","p":"4","l":2,"o":4,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"FPS / Action RPG","m":"desert","id":"borderlands-game-of-the-year-edition","plus":0},
+{"t":"Borderlands: The Handsome Collection","p":"4","l":4,"o":4,"a":"60 FPS","b":"60 FPS (locked)","n":"","own":1,"ins":1,"g":"FPS / Action RPG","m":"desert","id":"borderlands-the-handsome-collection","plus":0},
+{"t":"Call of Duty: Modern Warfare 2","p":"4","l":1,"o":0,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"FPS","m":"gun","id":"call-of-duty-modern-warfare-2","plus":0},
+{"t":"Call of Duty: Modern Warfare III","p":"45","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"FPS","m":"gun","id":"call-of-duty-modern-warfare-iii","plus":1},
+{"t":"Call of Duty: WWII","p":"4","l":2,"o":12,"a":"60 FPS","b":"60–120 FPS","n":"","own":1,"ins":0,"g":"FPS","m":"gun","id":"call-of-duty-wwii","plus":0},
+{"t":"Captain Tsubasa: Rise of New Champions","p":"4","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Sports / Football","m":"ball","id":"captain-tsubasa-rise-of-new-champions","plus":1},
+{"t":"Casual Sport Series: Hockey","p":"4","l":4,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Sports","m":"ball","id":"casual-sport-series-hockey","plus":0},
+{"t":"Cat Quest III","p":"45","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action RPG","m":"sword","id":"cat-quest-iii","plus":1},
+{"t":"Chivalry 2","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action / Hack and Slash","m":"sword","id":"chivalry-2","plus":1},
+{"t":"Citadel: Forged with Fire","p":"4","l":1,"o":40,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action RPG","m":"sword","id":"citadel-forged-with-fire","plus":0},
+{"t":"Cocoon","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Puzzle Adventure","m":"space","id":"cocoon","plus":1},
+{"t":"Crash Team Racing Nitro-Fueled","p":"4","l":4,"o":8,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Kart Racing","m":"race","id":"crash-team-racing-nitro-fueled","plus":0},
+{"t":"Crimson Desert","p":"5","l":1,"o":0,"a":"","b":"","n":"","own":1,"ins":0,"g":"Action RPG","m":"sword","id":"crimson-desert","plus":0},
+{"t":"Cyberpunk 2077","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action RPG","m":"city","id":"cyberpunk-2077","plus":1},
+{"t":"Days Gone","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS (patch) (PS4) · 60 FPS (PS5)","n":"Versi PS5: Days Gone Remastered","own":1,"ins":0,"g":"Action Adventure","m":"horror","id":"days-gone","plus":0},
+{"t":"Death Stranding","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS (PS4) · 60/120 FPS (PS5)","n":"Versi PS5: Death Stranding Director's Cut","own":1,"ins":0,"g":"Action Adventure","m":"peak","id":"death-stranding","plus":0},
+{"t":"Demon Slayer: The Hinokami Chronicles","p":"45","l":2,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Fighting / Action","m":"ninja","id":"demon-slayer-the-hinokami-chronicles","plus":0},
+{"t":"Destroy All Humans! Clone Carnage","p":"4","l":2,"o":4,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"space","id":"destroy-all-humans-clone-carnage","plus":0},
+{"t":"Detroit: Become Human","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Adventure / Interactive Drama","m":"city","id":"detroit-become-human","plus":0},
+{"t":"Devil May Cry 5 Special Edition","p":"5","l":1,"o":0,"a":"","b":"60/120 FPS","n":"","own":1,"ins":0,"g":"Action RPG","m":"horror","id":"devil-may-cry-5-special-edition","plus":0},
+{"t":"Digimon Story: Cyber Sleuth","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"JRPG","m":"sword","id":"digimon-story-cyber-sleuth","plus":1},
+{"t":"Dirt 5","p":"45","l":2,"o":12,"a":"30 FPS","b":"60–120 FPS","n":"","own":1,"ins":0,"g":"Racing","m":"race","id":"dirt-5","plus":0},
+{"t":"Disney Epic Mickey: Rebrushed","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Platformer / Adventure","m":"party","id":"disney-epic-mickey-rebrushed","plus":1},
+{"t":"Dragon Ball Xenoverse 2","p":"45","l":2,"o":6,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action","m":"peak","id":"dragon-ball-xenoverse-2","plus":0},
+{"t":"Dragon Ball Z: Kakarot","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action RPG","m":"sword","id":"dragon-ball-z-kakarot","plus":0},
+{"t":"Dragon Marked for Death","p":"4","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action RPG / Platformer","m":"jump","id":"dragon-marked-for-death","plus":1},
+{"t":"Dragon Quest Builders","p":"4","l":1,"o":0,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Sandbox RPG","m":"block","id":"dragon-quest-builders","plus":0},
+{"t":"Dragon Quest Heroes","p":"4","l":1,"o":0,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Hack and Slash","m":"sword","id":"dragon-quest-heroes","plus":0},
+{"t":"Dragon Quest Heroes II","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":1,"ins":0,"g":"Hack and Slash","m":"sword","id":"dragon-quest-heroes-ii","plus":0},
+{"t":"Dragon Quest XI","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS (Definitive)","n":"","own":1,"ins":0,"g":"JRPG","m":"sword","id":"dragon-quest-xi","plus":0},
+{"t":"Earth Defense Force 5","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Third-Person Shooter","m":"space","id":"earth-defense-force-5","plus":1},
+{"t":"Earth Defense Force 6","p":"45","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Third-Person Shooter","m":"space","id":"earth-defense-force-6","plus":1},
+{"t":"Earth Defense Force: Iron Rain","p":"4","l":2,"o":4,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Third-Person Shooter","m":"space","id":"earth-defense-force-iron-rain","plus":0},
+{"t":"eFootball","p":"45","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Sports / Football","m":"ball","id":"efootball","plus":0},
+{"t":"Eiyuden Chronicle: Hundred Heroes","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"JRPG","m":"sword","id":"eiyuden-chronicle-hundred-heroes","plus":1},
+{"t":"Everybody's Golf","p":"4","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Sports","m":"ball","id":"everybody-s-golf","plus":1},
+{"t":"Far Cry 3 Classic Edition","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"FPS / Open World","m":"sea","id":"far-cry-3-classic-edition","plus":0},
+{"t":"Far Cry 3: Blood Dragon","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"FPS","m":"gun","id":"far-cry-3-blood-dragon","plus":0},
+{"t":"Far Cry 4","p":"4","l":1,"o":10,"a":"30 FPS","b":"60 FPS (patch)","n":"","own":1,"ins":1,"g":"FPS / Open World","m":"gun","id":"far-cry-4","plus":0},
+{"t":"Far Cry 5","p":"4","l":1,"o":12,"a":"30 FPS","b":"60 FPS (patch)","n":"","own":1,"ins":0,"g":"FPS","m":"gun","id":"far-cry-5","plus":0},
+{"t":"Far Cry 6","p":"45","l":1,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"FPS","m":"sea","id":"far-cry-6","plus":0},
+{"t":"Far Cry New Dawn","p":"4","l":1,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"FPS / Open World","m":"gun","id":"far-cry-new-dawn","plus":0},
+{"t":"Far Cry Primal","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"peak","id":"far-cry-primal","plus":0},
+{"t":"FC 25","p":"45","l":4,"o":22,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Sports","m":"ball","id":"fc-25","plus":0},
+{"t":"FC 26","p":"45","l":4,"o":22,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Sports / Football","m":"ball","id":"fc-26","plus":0},
+{"t":"Final Fantasy XVI","p":"5","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action RPG","m":"sword","id":"final-fantasy-xvi","plus":1},
+{"t":"For Honor","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Fighting / Action","m":"fight","id":"for-honor","plus":1},
+{"t":"For the King II","p":"5","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Strategy RPG / Roguelike","m":"sword","id":"for-the-king-ii","plus":1},
+{"t":"Garfield Kart","p":"4","l":4,"o":8,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Racing","m":"race","id":"garfield-kart","plus":0},
+{"t":"Ghost of Tsushima","p":"45","l":1,"o":4,"a":"","b":"60 FPS","n":"Edisi Director's Cut","own":1,"ins":1,"g":"Action Adventure","m":"ninja","id":"ghost-of-tsushima","plus":0},
+{"t":"Ghost of Yotei","p":"5","l":1,"o":4,"a":"","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action Adventure","m":"ninja","id":"ghost-of-yotei","plus":0},
+{"t":"Goat Simulator","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Simulation / Sandbox","m":"farm","id":"goat-simulator","plus":1},
+{"t":"God Eater 3","p":"4","l":1,"o":8,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action RPG","m":"sword","id":"god-eater-3","plus":0},
+{"t":"God of War (2018)","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS (patch)","n":"","own":1,"ins":0,"g":"Action Adventure","m":"peak","id":"god-of-war-2018","plus":0},
+{"t":"God of War Ragnarök","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action Adventure","m":"peak","id":"god-of-war-ragnar-k","plus":0},
+{"t":"Golf With Your Friends","p":"4","l":12,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Sports","m":"ball","id":"golf-with-your-friends","plus":1},
+{"t":"Gran Turismo Sport","p":"4","l":2,"o":24,"a":"60 FPS","b":"60 FPS (lebih stabil)","n":"","own":1,"ins":0,"g":"Racing","m":"race","id":"gran-turismo-sport","plus":0},
+{"t":"Granblue Fantasy Versus: Rising","p":"45","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Fighting","m":"fight","id":"granblue-fantasy-versus-rising","plus":1},
+{"t":"Gravel","p":"4","l":2,"o":8,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Racing","m":"race","id":"gravel","plus":0},
+{"t":"Gravity Rush 2","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"space","id":"gravity-rush-2","plus":1},
+{"t":"Grounded","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Survival / Action Adventure","m":"farm","id":"grounded","plus":1},
+{"t":"GTA V","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Open-World Action","m":"city","id":"gta-v","plus":1},
+{"t":"Harvest Moon: Light of Hope","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Farming Simulation / RPG","m":"farm","id":"harvest-moon-light-of-hope","plus":1},
+{"t":"Hitman: The Complete First Season","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Stealth / Action","m":"city","id":"hitman-the-complete-first-season","plus":0},
+{"t":"Hitman: World of Assassination","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Stealth / Action","m":"city","id":"hitman-world-of-assassination","plus":1},
+{"t":"Hollow Knight: Voidheart Edition","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Metroidvania","m":"horror","id":"hollow-knight-voidheart-edition","plus":1},
+{"t":"Horizon Zero Dawn","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS (patch) (PS4) · 60 FPS (PS5)","n":"Versi PS5: Horizon Zero Dawn Remastered","own":1,"ins":0,"g":"Action RPG","m":"sword","id":"horizon-zero-dawn","plus":0},
+{"t":"Human: Fall Flat","p":"45","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Puzzle Platformer","m":"block","id":"human-fall-flat","plus":1},
+{"t":"Infamous First Light","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"city","id":"infamous-first-light","plus":1},
+{"t":"Infamous Second Son","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"city","id":"infamous-second-son","plus":0},
+{"t":"Infinity Strash: Dragon Quest The Adventure of Dai","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action RPG","m":"sword","id":"infinity-strash-dragon-quest-the-adventure-of-dai","plus":0},
+{"t":"It Takes Two","p":"45","l":2,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Puzzle Platformer","m":"party","id":"it-takes-two","plus":0},
+{"t":"Just Cause 3","p":"4","l":1,"o":0,"a":"30 FPS","b":"30 FPS (no patch)","n":"","own":1,"ins":1,"g":"Open-World Action","m":"peak","id":"just-cause-3","plus":0},
+{"t":"Just Dance 2021","p":"4","l":6,"o":6,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Party","m":"party","id":"just-dance-2021","plus":0},
+{"t":"Killing Floor 2","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"FPS / Survival Horror","m":"horror","id":"killing-floor-2","plus":1},
+{"t":"Killzone Shadow Fall","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"FPS","m":"space","id":"killzone-shadow-fall","plus":0},
+{"t":"Kingdom Come: Deliverance","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Open-World RPG","m":"sword","id":"kingdom-come-deliverance","plus":0},
+{"t":"Kingdom Come: Deliverance II","p":"5","l":1,"o":0,"a":"","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action RPG","m":"sword","id":"kingdom-come-deliverance-ii","plus":0},
+{"t":"Knack 2","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Platformer","m":"jump","id":"knack-2","plus":1},
+{"t":"Lara Croft and the Temple of Osiris","p":"4","l":4,"o":4,"a":"60 FPS","b":"","n":"Visual Bug","own":1,"ins":0,"g":"Action Adventure","m":"desert","id":"lara-croft-and-the-temple-of-osiris","plus":0},
+{"t":"LEGO Batman 3: Beyond Gotham","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"city","id":"lego-batman-3-beyond-gotham","plus":1},
+{"t":"LEGO City Undercover","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure / Open World","m":"city","id":"lego-city-undercover","plus":1},
+{"t":"LEGO DC Super-Villains","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"city","id":"lego-dc-super-villains","plus":1},
+{"t":"LEGO Horizon Adventures","p":"5","l":2,"o":2,"a":"","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"peak","id":"lego-horizon-adventures","plus":0},
+{"t":"LEGO Jurassic World","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"peak","id":"lego-jurassic-world","plus":1},
+{"t":"LEGO Marvel's Avengers","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"city","id":"lego-marvel-s-avengers","plus":1},
+{"t":"LEGO The Hobbit","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"peak","id":"lego-the-hobbit","plus":1},
+{"t":"LEGO Worlds","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Sandbox / Adventure","m":"block","id":"lego-worlds","plus":1},
+{"t":"Lost Soul Aside","p":"5","l":1,"o":0,"a":"","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action RPG","m":"sword","id":"lost-soul-aside","plus":0},
+{"t":"Mafia II","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"city","id":"mafia-ii","plus":0},
+{"t":"Mafia III","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"city","id":"mafia-iii","plus":0},
+{"t":"Mafia: Definitive Edition","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action Adventure","m":"city","id":"mafia-definitive-edition","plus":0},
+{"t":"Marvel's Spider-Man","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS (Remastered)","n":"","own":1,"ins":0,"g":"Action Adventure","m":"city","id":"marvel-s-spider-man","plus":0},
+{"t":"Marvel's Spider-Man 2","p":"5","l":1,"o":0,"a":"","b":"60/40/30 FPS","n":"","own":1,"ins":1,"g":"Action Adventure","m":"city","id":"marvel-s-spider-man-2","plus":0},
+{"t":"Marvel's Spider-Man: Miles Morales","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"city","id":"marvel-s-spider-man-miles-morales","plus":0},
+{"t":"MediEvil","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"horror","id":"medievil","plus":1},
+{"t":"Melty Blood: Type Lumina","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Fighting","m":"fight","id":"melty-blood-type-lumina","plus":1},
+{"t":"Monark","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action RPG","m":"horror","id":"monark","plus":0},
+{"t":"Monopoly","p":"4","l":6,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Board Game","m":"board","id":"monopoly","plus":1},
+{"t":"Monopoly Madness","p":"4","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Party","m":"board","id":"monopoly-madness","plus":1},
+{"t":"Monster Hunter Rise","p":"45","l":1,"o":4,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action RPG","m":"sword","id":"monster-hunter-rise","plus":0},
+{"t":"Monster Hunter Stories","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"JRPG","m":"sword","id":"monster-hunter-stories","plus":1},
+{"t":"Mortal Kombat 11","p":"45","l":2,"o":2,"a":"60 FPS (fight), 30 FPS (story)","b":"60 FPS","n":"","own":1,"ins":1,"g":"Fighting","m":"fight","id":"mortal-kombat-11","plus":0},
+{"t":"MotoGP 22","p":"45","l":2,"o":12,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Racing","m":"race","id":"motogp-22","plus":0},
+{"t":"My Hero One's Justice 2","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Fighting","m":"fight","id":"my-hero-one-s-justice-2","plus":1},
+{"t":"Naruto Ultimate Ninja Storm 4: Road to Boruto","p":"4","l":2,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Fighting","m":"ninja","id":"naruto-ultimate-ninja-storm-4-road-to-boruto","plus":0},
+{"t":"Need for Speed Hot Pursuit","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Racing","m":"race","id":"need-for-speed-hot-pursuit","plus":1},
+{"t":"New Tales from the Borderlands","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Adventure","m":"desert","id":"new-tales-from-the-borderlands","plus":0},
+{"t":"Nickelodeon All Star Brawl 2","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Fighting","m":"fight","id":"nickelodeon-all-star-brawl-2","plus":1},
+{"t":"Olympic Games Tokyo 2020","p":"4","l":2,"o":8,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Sports","m":"ball","id":"olympic-games-tokyo-2020","plus":0},
+{"t":"One Piece Pirate Warriors 4","p":"45","l":2,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Hack and Slash","m":"sea","id":"one-piece-pirate-warriors-4","plus":0},
+{"t":"Orcs Must Die! 3","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Puzzle","m":"jump","id":"orcs-must-die-3","plus":1},
+{"t":"Outlast 2","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Horror","m":"horror","id":"outlast-2","plus":1},
+{"t":"Pac-Man World Re-PAC","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Platformer","m":"jump","id":"pac-man-world-re-pac","plus":1},
+{"t":"PAW Patrol","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Platformer / Adventure","m":"city","id":"paw-patrol","plus":1},
+{"t":"Plants vs. Zombies: Garden Warfare","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":1,"ins":0,"g":"Third-Person Shooter","m":"farm","id":"plants-vs-zombies-garden-warfare","plus":0},
+{"t":"Psychonauts 2","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Platformer","m":"party","id":"psychonauts-2","plus":1},
+{"t":"Ratchet & Clank Rift Apart","p":"5","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Platformer","m":"space","id":"ratchet-clank-rift-apart","plus":1},
+{"t":"Rayman Legends","p":"4","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Platformer","m":"jump","id":"rayman-legends","plus":1},
+{"t":"ReadySet Heroes","p":"4","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action / Party","m":"party","id":"readyset-heroes","plus":1},
+{"t":"Red Dead Redemption 2","p":"4","l":1,"o":32,"a":"30 FPS","b":"30 FPS ❌ (LOCKED)","n":"","own":1,"ins":0,"g":"Action Adventure","m":"desert","id":"red-dead-redemption-2","plus":0},
+{"t":"Resident Evil Village","p":"5","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action","m":"horror","id":"resident-evil-village","plus":1},
+{"t":"Rise of the Tomb Raider","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action Adventure","m":"peak","id":"rise-of-the-tomb-raider","plus":0},
+{"t":"Sackboy: A Big Adventure","p":"45","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Platformer","m":"jump","id":"sackboy-a-big-adventure","plus":1},
+{"t":"Samurai Warriors 5","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Hack and Slash","m":"ninja","id":"samurai-warriors-5","plus":1},
+{"t":"Sekiro: Shadows Die Twice","p":"4","l":1,"o":0,"a":"30 FPS (unlocked-ish)","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action RPG","m":"ninja","id":"sekiro-shadows-die-twice","plus":0},
+{"t":"Sengoku Basara 4","p":"4","l":2,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Hack and Slash","m":"ninja","id":"sengoku-basara-4","plus":0},
+{"t":"Shadow of the Colossus","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"desert","id":"shadow-of-the-colossus","plus":1},
+{"t":"Shadow of the Tomb Raider","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action Adventure","m":"peak","id":"shadow-of-the-tomb-raider","plus":0},
+{"t":"Sniper Elite 3","p":"4","l":1,"o":12,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Tactical Shooter / Stealth","m":"gun","id":"sniper-elite-3","plus":0},
+{"t":"Sonic Colors: Ultimate","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Platformer","m":"jump","id":"sonic-colors-ultimate","plus":1},
+{"t":"Sonic X Shadow Generations","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Platformer","m":"jump","id":"sonic-x-shadow-generations","plus":1},
+{"t":"Story of Seasons: A Wonderful Life","p":"5","l":1,"o":0,"a":"","b":"60 FPS","n":"","own":1,"ins":1,"g":"Farming Simulation / RPG","m":"farm","id":"story-of-seasons-a-wonderful-life","plus":0},
+{"t":"Story of Seasons: Friends of Mineral Town","p":"4","l":1,"o":0,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Farming Simulation / RPG","m":"farm","id":"story-of-seasons-friends-of-mineral-town","plus":0},
+{"t":"Stray","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Adventure","m":"city","id":"stray","plus":1},
+{"t":"Tales from the Borderlands","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Adventure","m":"desert","id":"tales-from-the-borderlands","plus":0},
+{"t":"Teenage Mutant Ninja Turtles: The Cowabunga Collection","p":"45","l":4,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Beat 'em Up / Fighting","m":"fight","id":"teenage-mutant-ninja-turtles-the-cowabunga-collection","plus":1},
+{"t":"The Crew 2","p":"4","l":1,"o":8,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Racing","m":"race","id":"the-crew-2","plus":0},
+{"t":"The King of Fighters XV","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Fighting","m":"fight","id":"the-king-of-fighters-xv","plus":1},
+{"t":"The Last Guardian","p":"4","l":1,"o":0,"a":"30 FPS","b":"60 FPS (unlocked exploit/boost)","n":"","own":1,"ins":1,"g":"Action Adventure","m":"peak","id":"the-last-guardian","plus":0},
+{"t":"The Last of Us Part II","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS (patch)","n":"","own":1,"ins":0,"g":"Action Adventure","m":"horror","id":"the-last-of-us-part-ii","plus":0},
+{"t":"The Last of Us Remastered","p":"4","l":1,"o":0,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"horror","id":"the-last-of-us-remastered","plus":0},
+{"t":"The LEGO Movie","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"block","id":"the-lego-movie","plus":1},
+{"t":"The LEGO Ninjago Movie","p":"4","l":2,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action Adventure","m":"ninja","id":"the-lego-ninjago-movie","plus":1},
+{"t":"The Smurfs: Village Party","p":"45","l":4,"o":0,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Party / Adventure","m":"farm","id":"the-smurfs-village-party","plus":0},
+{"t":"The Witcher 3: Wild Hunt","p":"45","l":1,"o":0,"a":"30 FPS","b":"60 FPS (next-gen update)","n":"","own":1,"ins":1,"g":"Open-World RPG","m":"sword","id":"the-witcher-3-wild-hunt","plus":0},
+{"t":"Tom Clancy's Ghost Recon Wildlands","p":"4","l":1,"o":4,"a":"30 FPS","b":"30 FPS ❌","n":"","own":1,"ins":0,"g":"Third-Person Shooter","m":"gun","id":"tom-clancy-s-ghost-recon-wildlands","plus":0},
+{"t":"Tomb Raider: Definitive Edition","p":"4","l":1,"o":0,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"peak","id":"tomb-raider-definitive-edition","plus":0},
+{"t":"Uncharted: Legacy of Thieves Collection","p":"45","l":1,"o":0,"a":"30 FPS","b":"60–120 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"sea","id":"uncharted-legacy-of-thieves-collection","plus":0},
+{"t":"Unravel","p":"4","l":1,"o":0,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Puzzle Platformer","m":"farm","id":"unravel","plus":0},
+{"t":"Unravel Two","p":"4","l":2,"o":2,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Puzzle Platformer","m":"farm","id":"unravel-two","plus":0},
+{"t":"Victor Vran: Overkill Edition","p":"4","l":2,"o":4,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Action RPG","m":"horror","id":"victor-vran-overkill-edition","plus":0},
+{"t":"Warhammer 40,000: Space Marine 2","p":"5","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Action","m":"space","id":"warhammer-40-000-space-marine-2","plus":1},
+{"t":"Warriors: Abyss","p":"45","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Roguelite / Hack and Slash","m":"sword","id":"warriors-abyss","plus":1},
+{"t":"Watch Dogs 2","p":"4","l":1,"o":2,"a":"30 FPS","b":"30 FPS ❌","n":"","own":1,"ins":1,"g":"Open-World Action Adventure","m":"city","id":"watch-dogs-2","plus":0},
+{"t":"Watch Dogs: Legion","p":"45","l":1,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Action Adventure","m":"city","id":"watch-dogs-legion","plus":0},
+{"t":"WBSC eBASEBALL: Power Pros","p":"4","l":4,"o":2,"a":"30 FPS","b":"60 FPS","n":"","own":1,"ins":0,"g":"Sports","m":"ball","id":"wbsc-ebaseball-power-pros","plus":0},
+{"t":"WipEout Omega Collection","p":"4","l":2,"o":8,"a":"60 FPS","b":"60 FPS","n":"","own":1,"ins":1,"g":"Racing","m":"space","id":"wipeout-omega-collection","plus":0},
+{"t":"Wolfenstein II: The New Colossus","p":"4","l":1,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"FPS","m":"gun","id":"wolfenstein-ii-the-new-colossus","plus":1},
+{"t":"WWE 2K17","p":"4","l":6,"o":0,"a":"","b":"","n":"","own":0,"ins":1,"g":"Sports / Wrestling","m":"fight","id":"wwe-2k17","plus":0}
+];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const by=Object.fromEntries(G.map(g=>[g.id,g])),base=Object.fromEntries(G.map(g=>[g.id,{own:g.own,ins:g.ins,plus:g.plus}]));
+/* ---------- ilustrasi cover ---------- */
+const PAL=[['#e8552f','#ffc46b','#a8324a','#3a1533','#fff0c2'],['#0f7c8a','#a6e3cb','#0b5563','#06272f','#ffd166'],['#3f8fd6','#d9efff','#2f619a','#12264a','#ff6b5e'],['#8f1020','#f0563f','#5c0a1c','#1f0510','#ffd9a0'],['#3f8f49','#e3ee9a','#2c6b3f','#10301f','#ffb52e'],['#4a3a9e','#f08fb4','#33246e','#150e35','#ffe28a'],['#c98508','#ffe88f','#95540c','#3b2208','#c62828'],['#4a5862','#c5d0d6','#33404a','#10161b','#ff5a1f'],['#e83f78','#ffc9a0','#b0255f','#45103a','#3ad6d0'],['#1746c9','#6fc3ff','#0d2c86','#071646','#ffe14a']];
+const LOOK={race:[[0,2,7,9,8],'Teko'],ball:[[4,2,9,0],'Anton'],fight:[[3,6,9,5,0],'Anton'],jump:[[2,8,1,9,4],'Lilita One'],gun:[[7,3,1,6],'Teko'],sword:[[5,1,3,6,4],'Cinzel'],peak:[[2,1,0,7,5],'Anton'],ninja:[[3,0,5,2],'Cinzel'],city:[[9,5,7,0,1],'Anton'],space:[[5,9,3,1],'Teko'],sea:[[1,2,0],'Cinzel'],desert:[[0,6,3],'Teko'],horror:[[7,3,1,5],'Anton'],farm:[[4,2,6,1],'Lilita One'],block:[[9,8,6],'Lilita One'],sky:[[2],'Teko'],board:[[4,3],'Lilita One'],party:[[8,5,9,0],'Lilita One']};
+const WID={Teko:.41,Anton:.47,Cinzel:.8,'Lilita One':.56};
+const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const ridge=(r,y,amp,f,n=5)=>{let d=`M-5 260V${y}`;for(let i=0;i<=n;i++)d+=`L${i*210/n-(i&&i<n?r()*18:0)} ${y-(i%2?amp*(.6+r()*.6):r()*amp*.25)}`;return P(d+'V260Z',f)};
+const hill=(y,a,f)=>P(`M-5 260V${y}Q50 ${y-a} 100 ${y}T210 ${y-a/3}V260Z`,f);
+const stars=(r,n=26)=>Array.from({length:n},()=>C((r()*200)|0,(r()*170)|0,(.5+r()*1.1).toFixed(1),'#fff')).join('');
+const DRAW={
+race(r,[a,b,m,d,x]){return hill(150,30,m)+P('M-20 250L86 140H114L220 250Z',d)+P('M94 250L98 140H102L106 250Z',x)+`<g transform="translate(${r()<.5?0:-8} 0)">`+C(68,216,14,'#0a0a0c')+C(134,216,14,'#0a0a0c')+P('M46 212Q44 192 62 188L76 170Q80 166 88 166H114Q122 166 126 170L140 188Q158 192 156 212Z',x)+P('M72 186L82 172H120L130 186Z',d)+P('M46 212Q45 204 48 198H154Q157 204 156 212Z','#0003')+R(52,195,18,6,'#fff')+R(132,195,18,6,'#fff')+'</g>'},
+ball(r,[a,b,m,d,x],g){const t=g.t,f=/Tennis/.test(t)?C(100,176,42,'#d8ee3c')+P('M70 147Q96 176 70 205M130 147Q104 176 130 205','none','stroke="#fff" stroke-width="5"'):/BASEBALL/.test(t)?C(100,176,42,'#fff')+P('M70 147Q96 176 70 205M130 147Q104 176 130 205','none','stroke="#d22" stroke-width="6" stroke-dasharray="3 5"')+P('M70 147Q96 176 70 205M130 147Q104 176 130 205','none','stroke="#d22" stroke-width="1.5"'):/Golf/.test(t)?R(118,104,4,122,'#fff')+P('M122 104L168 120L122 138Z','#e33')+`<ellipse cx="120" cy="226" rx="20" ry="5" fill="${d}"/>`+C(66,212,15,'#fff'):/Hockey/.test(t)?P('M150 100L104 214H62V226H112L162 104Z','#fff')+P('M62 214H86V226H62Z',d)+`<path d="M22 214V226A18 6 0 0 0 58 226V214Z" fill="#111"/><ellipse cx="40" cy="214" rx="18" ry="6" fill="#333"/>`:/Olympic/.test(t)?P('M72 90H92L108 140H92ZM128 90H108L92 140H108Z','#e33')+C(100,172,38,'#d99a12')+C(100,172,30,'#ffd24a')+P('M94 158L104 152V192H94Z','#a86c05'):C(100,176,42,'#fff')+P('M100 156L119 170 112 192H88L81 170Z',d)+P('M100 134L108 142 100 148 92 142ZM60 162L72 160 70 174 60 180ZM140 162L128 160 130 174 140 180ZM76 208L84 202 92 214 86 216ZM124 208L116 202 108 214 114 216Z',d);return P('M-5 260V176H205V260Z',m)+[0,1,2,3].map(i=>P(`M${-60+i*80} 260L${20+i*45} 176H${42+i*45}L${-10+i*80} 260Z`,'#ffffff1c')).join('')+P('M20 90L60 176H-5V60Z','#fff3')+P('M180 90L140 176H205V60Z','#fff3')+f},
+fight(r,[a,b,m,d,x]){let s='';for(let i=0;i<14;i++){const t=i*Math.PI/7;s+=P(`M100 160L${100+260*Math.cos(t)} ${160+260*Math.sin(t)}L${100+260*Math.cos(t+.2)} ${160+260*Math.sin(t+.2)}Z`,m)}
+let z='';for(let i=0;i<20;i++){const t=i*Math.PI/10,q=i%2?44:78+r()*12;z+=(i?'L':'M')+(100+q*Math.cos(t)).toFixed(0)+' '+(165+q*Math.sin(t)).toFixed(0)}
+return s+P(z+'Z',x)+P('M66 146Q66 134 78 134Q82 128 91 131Q98 125 107 130Q118 127 122 137Q134 138 134 152V176Q134 190 122 194V222H80V196Q66 190 66 176Z',d)+P('M82 138V158M98 134V158M114 136V158','none','stroke="'+x+'" stroke-width="3" stroke-linecap="round"')+P('M66 166H108Q116 166 116 173T108 180H80','none','stroke="'+x+'" stroke-width="3"')+R(78,204,46,9,a)},
+jump(r,[a,b,m,d,x]){let s=C(40,110,16,'#fffa')+C(58,114,12,'#fffa')+C(156,130,13,'#fffa')+C(170,134,9,'#fffa')+hill(196,34,m);for(const[X,Y,W]of[[-6,214,76],[62,184,52],[128,152,80]])s+=R(X,Y,W,90,d)+R(X,Y,W,9,x);for(let i=0;i<4;i++)s+=C(76+i*22,(160-i*15),6,x)+C(76+i*22,(160-i*15),2.6,'#fff');return s+R(18,184,24,30,'#fff','rx="10"')+C(25,195,2.6,d)+C(35,195,2.6,d)},
+gun(r,[a,b,m,d,x]){return ridge(r,200,46,m,6)+ridge(r,224,30,d,8)+C(100,160,54,'none',`stroke="${x}" stroke-width="5"`)+C(100,160,34,'none',`stroke="${x}" stroke-width="2"`)+P('M100 92V138M100 182V228M32 160H78M122 160H168','none',`stroke="${x}" stroke-width="5"`)+C(100,160,4,x)},
+sword(r,[a,b,m,d,x]){return C(100,150,62,b)+C(100,150,50,'#ffffff55')+ridge(r,206,50,m,6)+`<g transform="rotate(${(r()*40-20)|0} 100 165)">`+P('M93 100L100 84L107 100V196H93Z','#f4f7fb')+P('M100 84L107 100V196H100Z','#a9b5c4')+P('M74 192H126L120 204H80Z',x)+R(95,204,10,26,d)+C(100,235,7,x)+'</g>'+hill(236,14,d)},
+peak(r,[a,b,m,d,x]){return C(60+r()*80,128,22,x)+ridge(r,190,70,m,4)+ridge(r,214,44,d,6)+P('M0 232Q60 214 118 228T205 222V260H-5Z','#0007')+C(100,206,5,x)+P('M94 230L96 212H104L106 230Z',x)+P('M106 214L112 230','none',`stroke="${x}" stroke-width="2"`)},
+ninja(r,[a,b,m,d,x]){let s=C(100,150,52,x)+ridge(r,212,36,m,5)+P('M40 126Q100 140 160 126L158 138Q100 150 42 138Z',d)+R(50,154,100,8,d)+P('M60 140H70L68 236H56ZM140 140H130L132 236H144Z',d)+R(96,142,8,14,d)+hill(236,10,d);for(let i=0;i<12;i++)s+=P(`M${(r()*195)|0} ${(100+r()*130)|0}q4 -5 8 0q-4 4 -8 0`,'#ffffffcc');return s},
+city(r,[a,b,m,d,x]){let s=C(150-r()*100,120,18,x);for(const[f,h,w]of[[m,120,24],[d,74,30]])for(let X=-4;X<200;X+=w){const H=h*(.55+r()*.5),Y=250-H;s+=R(X,Y|0,w-2,140,f);for(let i=0;i<5;i++)if(r()<.6)s+=R(X+4+(r()*2|0)*9,(Y+8+i*14)|0,5,7,x,'opacity=".85"')}return s},
+space(r,[a,b,m,d,x]){return R(0,0,200,250,d,'opacity=".72"')+stars(r)+C(100,176,50,a)+C(84,160,14,m,'opacity=".6"')+C(118,190,9,m,'opacity=".6"')+P('M100 126A50 50 0 0 1 100 226A66 66 0 0 0 100 126','#0005')+`<ellipse cx="100" cy="176" rx="86" ry="18" fill="none" stroke="${x}" stroke-width="6" transform="rotate(${(-24+r()*48)|0} 100 176)" stroke-dasharray="172 82 90"/>`+C(166,118,9,x)},
+sea(r,[a,b,m,d,x]){return C(140,136,26,x)+P('M62 196H140L128 218H74Z',d)+R(99,104,4,92,d)+P('M104 110Q142 138 132 188H104Z','#fff')+P('M97 122Q66 150 68 188H97Z','#ffffffcc')+[206,220,234].map((y,i)=>P(`M-10 ${y}q15 -10 30 0t30 0t30 0t30 0t30 0t30 0t30 0V260H-10Z`,[a,m,d][i])).join('')},
+desert(r,[a,b,m,d,x]){return C(100,142,38,x)+P('M0 190H22V150H60V190H128V162H164V146H196V190H210V260H-5Z',m)+hill(212,16,d)+`<g transform="translate(${r()<.5?0:104} 0)">`+P('M42 226V156Q42 148 49 148T56 156V226ZM30 196V176Q30 172 34 172T38 176V190H44V198H34Q30 198 30 196ZM68 186V168Q68 164 64 164T60 168V180H54V188H64Q68 188 68 186Z',d)+'</g>'},
+horror(r,[a,b,m,d,x]){return C(130,132,32,'#f4ecd2')+C(142,126,28,'#00000018')+ridge(r,216,30,m,7)+P('M40 260L46 190L20 150L24 146L46 172L44 112L50 112L54 160L82 130L86 134L56 182L62 260Z',d)+P('M150 260V208Q150 190 166 190T182 208V260Z',d)+P('M166 200V224M158 208H174','none',`stroke="${x}" stroke-width="3"`)+P('M0 236Q60 222 100 236T205 232V260H-5Z','#0009')+C(98,214,2.4,x)+C(107,214,2.4,x)},
+farm(r,[a,b,m,d,x]){return C(156,118,20,x)+hill(190,40,m)+P('M52 206V166L80 144L108 166V206Z','#c8352b')+P('M46 170L80 140L114 170L108 174L80 150L52 174Z','#fff')+R(70,178,20,28,'#fff')+P('M70 178L90 206M90 178L70 206','none','stroke="#c8352b" stroke-width="3"')+P('M-5 260V206H205V260Z',a)+[0,1,2,3,4].map(i=>P(`M${i*50-20} 260L${i*30+28} 208H${i*30+36}L${i*50+2} 260Z`,d,'opacity=".55"')).join('')+C(150,186,20,d)+R(147,196,6,16,d)},
+block(r,[a,b,m,d,x]){let s='';const c=[x,'#fff',m,'#e84a3a','#37b36b'];for(let j=0;j<4;j++)for(let i=0;i<5-j;i++){const X=12+i*36+j*18,Y=214-j*30,f=c[(r()*5)|0];s+=R(X+7,Y-5,8,6,f)+R(X+21,Y-5,8,6,f)+R(X,Y,35,29,f)+R(X,Y+22,35,7,'#0003')}return s},
+sky(r,[a,b,m,d,x]){return [[30,140],[140,120],[90,220]].map(([X,Y])=>C(X,Y,16,'#fff')+C(X+18,Y+4,12,'#fff')+C(X-16,Y+5,10,'#fff')).join('')+P('M20 244L104 158','none','stroke="#fff" stroke-width="7" opacity=".7"')+P('M168 92L132 176L118 158L78 172L112 138L100 124L122 128Z',d)+P('M168 92L122 128L118 158Z',x)},
+board(r,[a,b,m,d,x]){return P('M100 96L190 160L100 226L10 160Z','#fff')+P('M100 114L164 160L100 208L36 160Z',b)+['#e33','#38c','#fb3','#3a5'].map((f,i)=>P('M100 96L112 104.500L100 113L88 105Z',f,`transform="translate(${i*20+10} ${i*14})"`)).join('')+R(76,138,30,30,d,'rx="5" transform="rotate(-12 90 150)"')+[[84,146],[91,153],[98,160]].map(([X,Y])=>C(X,Y,3,'#fff')).join('')+P('M118 172V156L132 146L146 156V172Z','#e33')},
+party(r,[a,b,m,d,x]){let s=C(100,150,44,'#e9eef5');for(let i=0;i<5;i++)for(let j=0;j<5;j++)s+=R(66+j*14,116+i*14,12,12,[x,a,b,'#fff',m][(r()*5)|0]);s=`<clipPath id="b"><circle cx="100" cy="150" r="42"/></clipPath>`+P('M100 0V108','none',`stroke="${d}" stroke-width="3"`)+C(100,150,44,d)+`<g clip-path="url(#b)">${s}</g>`;for(let i=0;i<22;i++)s+=R((r()*195)|0,(90+r()*150)|0,6,4,[x,'#fff',b][i%3],`transform="rotate(${i*17%40} 100 150)"`);return P('M100 150L-20 260H50ZM100 150L220 260H150Z','#ffffff44')+s+hill(238,10,d)}};
+const cov={};let n=0;
+const art=g=>{if(cov[g.id])return`<img src="${esc(cov[g.id])}" alt="" loading="lazy" referrerpolicy="no-referrer">`;const r=rng(g.id),L=LOOK[g.m],p=PAL[L[0][r()*L[0].length|0]],k='g'+n++;
+return`<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${k}" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset=".85" stop-color="${p[1]}"/></linearGradient></defs>${R(0,0,200,250,`url(#${k})`)}${DRAW[g.m](r,p,g)}</svg>`};
+const ttl=g=>{if(cov[g.id]&&!cov[g.id].startsWith('https://media.rawg.io/'))return'';const f=LOOK[g.m][1],w=WID[f],lo=Math.max(...g.t.split(/[\s-]/).map(s=>s.length)),s=Math.min(19,80/(lo*w),Math.sqrt(80*30/(g.t.length*w*1.12)));
+return`<span class="ttl" style="font-family:'${f}',Impact,sans-serif;font-size:${s.toFixed(1)}cqw;text-shadow:0 .05em 0 #0008,0 0 .35em #0007">${esc(g.t)}</span>`};
+const pack=g=>`<span class="pack p${g.p}"><span class="disc">${art(g)}</span><span class="case"><span class="top">${[...g.p].map(v=>`<i class="i${v}">PS${v}</i>`).join('')}</span><span class="art">${art(g)}${ttl(g)}</span></span></span>`;
+/* ---------- daftar ---------- */
+const T=[['my-games','My Games','own'],['installed','Installed','ins'],['ps-plus','PS Plus','plus']];
+const F=['q','pf','pl','ge','so'];let tab,cur,note='';
+const main=g=>g.g.split(' / ')[0];
+$('ge').innerHTML+=[...new Set(G.map(main))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+try{const s=JSON.parse(sessionStorage.psl||'{}');F.forEach(i=>{if(s[i])$(i).value=s[i]})}catch{}
+const nice=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const list=()=>{const q=nice($('q').value),pf=$('pf').value,pl=+$('pl').value,ge=$('ge').value,so=$('so').value;
+return G.filter(g=>g[tab[2]]&&nice(g.t).includes(q)&&g.p.includes(pf)&&g.l>=pl&&(!ge||main(g)===ge)).sort((a,b)=>so==='pl'?b.l-a.l||a.t.localeCompare(b.t):(so==='za'?-1:1)*a.t.localeCompare(b.t))};
+const draw=()=>{
+$('credit').hidden=!Object.values(cov).some(u=>u.startsWith('https://media.rawg.io/'));
+$('tabs').innerHTML=T.map(t=>`<button role="tab" id="t-${t[0]}" data-t="${t[0]}" aria-selected="${t===tab}"><b>${G.filter(g=>g[t[2]]).length}</b>${t[1]}</button>`).join('');
+const L=list(),all=G.filter(g=>g[tab[2]]).length;$('rnd').disabled=!L.length;
+$('say').textContent=note||[L.length<all?`${L.length} dari ${all} game cocok.`:'',tab[2]==='plus'?'Perkiraan: game yang terinstal tetapi tidak ada di daftar Purchased. Buka game untuk mengoreksi centang PS Plus.':''].filter(Boolean).join(' ');$('say').hidden=!$('say').textContent;
+$('grid').innerHTML=L.map(g=>`<button class="card" data-id="${g.id}">${pack(g)}<strong>${esc(g.t)}</strong><small>${esc(main(g))}${g.l>1?` · ${g.l} pemain`:''}</small></button>`).join('')||'<p class="none">Tidak ada game yang cocok. Ubah pencarian atau filternya.</p>';
+try{sessionStorage.psl=JSON.stringify(Object.fromEntries(F.map(i=>[i,$(i).value])))}catch{}};
+const route=()=>{tab=T.find(t=>{try{return t[0]===sessionStorage.pstab}catch{}})||T[0];note='';draw()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;tab=T.find(t=>t[0]===b.dataset.t);note='';draw();try{sessionStorage.pstab=tab[0]}catch{}$(id).focus()};
+addEventListener('hashchange',route);F.forEach(i=>$(i).addEventListener('input',()=>{note='';draw()}));
+/* ---------- detail ---------- */
+const show=g=>{cur=g;$('dc').innerHTML=pack(g);$('dt').textContent=g.t;
+$('dl').innerHTML=[['Platform',[...g.p].map(v=>'PS'+v).join(' / ')],['Genre',g.g],['Pemain lokal',g.l],['Pemain online',g.o||''],['PS4 Slim',g.a],['PS5 Pro',g.b],['Catatan',g.n]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+for(const k of['own','ins','plus'])$('c-'+k).checked=!!g[k];$('undo').hidden=true};
+let db=null,assets=null;
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;$('again').hidden=true;$('msg').textContent='';show(by[c.dataset.id]);$('dlg').showModal()};
+let tm;const spin=()=>{const L=list();if(!L.length)return;clearInterval(tm);$('again').hidden=false;$('msg').textContent='';if(!$('dlg').open)$('dlg').showModal();const pick=()=>show(L[Math.random()*L.length|0]);pick();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let i=0;tm=setInterval(()=>{pick();if(++i>12)clearInterval(tm)},90)};
+$('rnd').onclick=$('again').onclick=spin;$('x').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').onclose=()=>clearInterval(tm);
+/* ---------- simpan ---------- */
+const local=()=>{try{return JSON.parse(localStorage.pslib||'{}')}catch{return{}}};
+const apply=(id,d)=>{const g=by[id];if(!g)return;for(const k of['own','ins','plus'])g[k]=d&&k in d?+!!d[k]:base[id][k];if(d&&/^https:\/\//.test(d.cover))cov[id]=String(d.cover);else delete cov[id]};
+const queue={};
+const save=g=>{const d={own:!!g.own,ins:!!g.ins,plus:!!g.plus,cover:cov[g.id]||''};
+if(db)return queue[g.id]=(queue[g.id]||Promise.resolve()).catch(()=>{}).then(()=>db.doc('games/'+g.id).set(d));
+try{const s=local();s[g.id]=d;localStorage.pslib=JSON.stringify(s);return Promise.resolve('local')}catch(e){return Promise.reject(e)}};
+const keep=async g=>{try{const r=await save(g);$('msg').textContent=r==='local'?'Tersimpan di browser ini.':'Tersimpan.'}catch{$('msg').textContent='Gagal menyimpan. Coba lagi.'}};
+for(const k of['own','ins','plus'])$('c-'+k).onchange=e=>{clearInterval(tm);const g=cur;g[k]=+e.target.checked;draw();keep(g)};
+const shrink=async f=>{const b=await createImageBitmap(f),s=Math.min(1,600/b.width),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise((y,n)=>c.toBlob(x=>x?y(x):n(Error('x')),'image/jpeg',.86))};
+const put=async(g,f)=>{const old=cov[g.id],a=await assets.upload(await shrink(f));cov[g.id]=a.id;try{await save(g)}catch(e){if(old)cov[g.id]=old;else delete cov[g.id];throw e}};
+$('file').onchange=async e=>{const f=e.target.files[0],g=cur;e.target.value='';if(!f)return;$('msg').textContent='Mengunggah…';try{await put(g,f);if(cur===g)show(g);draw();$('msg').textContent='Cover tersimpan.'}catch{$('msg').textContent='Cover gagal diunggah. Coba gambar JPG atau PNG lain.'}};
+$('undo').onclick=()=>{const g=cur;delete cov[g.id];show(g);draw();keep(g)};
+$('files').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let ok=0;const miss=[];
+for(const[i,f]of fs.entries()){$('say').hidden=false;$('say').textContent=`Mengunggah ${i+1} dari ${fs.length}…`;const k=nice(f.name.replace(/\.[^.]+$/,'')),g=G.find(g=>nice(g.t)===k)||(c=>c.length===1?c[0]:null)(G.filter(g=>k.length>3&&nice(g.t).startsWith(k)));try{if(!g)throw 0;await put(g,f);ok++}catch{miss.push(f.name)}}
+note=`${ok} cover terpasang.`+(miss.length?` Tidak terpasang: ${miss.join(', ')}. Samakan nama file dengan judul game.`:'');draw()};
+for(const[id,d]of Object.entries(local()))apply(id,d);for(const[id,u]of Object.entries(window.COV))if(/^https:\/\//.test(u))cov[id]=u;route();$('api').hidden=true;
+/* ---------- cover dari API ---------- */
+let conf={as:'rawg',au:'',ak:''},stop=true;try{conf={...conf,...JSON.parse(localStorage.pslapi||'{}')}}catch{}
+const src=()=>{const own=$('as').value==='own';$('ul').hidden=!own;
+$('ap').innerHTML=own?'Isi URL dengan {title}, {platform}, dan {key} sebagai pengganti. API harus membalas link gambar https (JSON atau teks) dan mengizinkan akses dari browser (CORS).':'Buat key di <a href="https://rawg.io/apidocs" target="_blank" rel="noopener">rawg.io/apidocs</a>. RAWG memberi gambar utama game, bukan scan kotak. Key hanya disimpan di browser ini dan dikirim ke RAWG.'};
+$('as').onchange=src;
+$('api').onclick=()=>{for(const k in conf)$(k).value=conf[k];src();$('adlg').showModal()};
+$('ax').onclick=()=>$('adlg').close();$('stop').onclick=()=>{stop=true};
+const words=t=>new Set(nice(t).split(' ').filter(w=>!['the','of','and','s','edition'].includes(w)));
+const near=(a,b)=>{const x=words(a),y=words(b);let n=0;x.forEach(w=>y.has(w)&&n++);return n/Math.max(1,x.size+y.size-n)};
+const firstUrl=v=>{if(typeof v==='string')return/^https:\/\/\S+$/.test(v.trim())?v.trim():'';if(v&&typeof v==='object')for(const x of Object.values(v)){const u=firstUrl(x);if(u)return u}return''};
+const ask=async g=>{let u;
+if(conf.as==='rawg')u=(location.host==='127.0.0.1:8787'?'/rawg/games?':'https://api.rawg.io/api/games?')+'page_size=8&platforms='+[...g.p].map(p=>({4:18,5:187})[p]).join(',')+'&search='+encodeURIComponent(g.t.replace(/ \(\d+\)$/,''))+'&key='+encodeURIComponent(conf.ak);
+else u=conf.au.replaceAll('{title}',encodeURIComponent(g.t)).replaceAll('{platform}',[...g.p].map(p=>'PS'+p).join(',')).replaceAll('{key}',encodeURIComponent(conf.ak));
+const a=await fetch(u,{signal:AbortSignal.timeout(20000)});
+if([401,403,429].includes(a.status))throw Object.assign(Error(a.status===429?'Kuota API habis. Coba lagi nanti.':'API key ditolak. Periksa lagi key-nya.'),{fatal:1});
+if(a.status>=500)throw Error('server');
+if(!a.ok)return'';
+if(conf.as==='rawg'){const c=((await a.json()).results||[]).filter(x=>x.background_image).map(x=>[near(g.t,x.name),x.background_image]).sort((a,b)=>b[0]-a[0])[0];return c&&c[0]>=.5?firstUrl(c[1]):''}
+const t=await a.text();try{return firstUrl(JSON.parse(t))}catch{return firstUrl(t)}};
+$('af').onsubmit=async e=>{e.preventDefault();for(const k in conf)conf[k]=$(k).value.trim();
+if(conf.as==='rawg'&&!conf.ak)return $('am').textContent='Tempel API key dulu.';
+if(conf.as==='own'&&!/^https:\/\/.*\{title\}/.test(conf.au))return $('am').textContent='URL harus diawali https:// dan memuat {title}.';
+try{localStorage.pslapi=JSON.stringify(conf)}catch{}
+const L=G.filter(g=>!cov[g.id]);if(!L.length)return $('am').textContent='Semua game sudah punya cover.';
+stop=false;$('run').disabled=$('wipe').disabled=true;$('stop').hidden=$('ag').hidden=false;$('ag').max=L.length;let ok=0,err=0,i=0,why='';const miss=[];
+for(const g of L){if(stop)break;$('am').textContent=`${i+1} dari ${L.length}: ${g.t}`;
+try{const u=await ask(g);if(u){cov[g.id]=u;await save(g);ok++}else miss.push(g.t);err=0}catch(x){miss.push(g.t);if(x.fatal||++err>=3){why=x.fatal?x.message:'API tidak bisa dihubungi. Cek internet, atau API ini memblokir akses dari browser (CORS).';break}}
+$('ag').value=++i;await new Promise(y=>setTimeout(y,120))}
+stop=true;$('run').disabled=$('wipe').disabled=false;$('stop').hidden=$('ag').hidden=true;draw();
+$('am').textContent=[why,`${ok} cover terpasang.`,!why&&miss.length?'Tidak ketemu: '+miss.join(', ')+'.':''].filter(Boolean).join(' ')};
+$('wipe').onclick=()=>{conf={as:'rawg',au:'',ak:''};for(const k in conf)$(k).value=conf[k];src();for(const k in cov)delete cov[k];try{delete localStorage.pslapi;const a=local();for(const k in a)a[k].cover='';localStorage.pslib=JSON.stringify(a)}catch{}draw();$('am').textContent='Key dan cover API sudah dihapus.'};
+}
+</script></body></html>
