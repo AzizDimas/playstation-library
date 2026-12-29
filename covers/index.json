@@ -1,0 +1,392 @@
+{
+  "source": "PlayStation Store",
+  "generated_at": "2026-12-29T17:55:50.691259+00:00",
+  "covers": {
+    "a-space-for-the-unbound": {
+      "file": "covers/a-space-for-the-unbound.png",
+      "official_title": "A Space for the Unbound",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202211/1607/pRnxYcVg7NmCucjJ1Ri8UfDy.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "a-way-out": {
+      "file": "covers/a-way-out.png",
+      "official_title": "A Way Out",
+      "source_url": "https://apollo2.dl.playstation.net/cdn/EP0006/CUSA08004_00/uYjNSTuC1lpCeOLL7M6Gye9tUH28W8F3.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "anno-1800": {
+      "file": "covers/anno-1800.png",
+      "official_title": "Anno 1800",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202212/2100/R9M4KlbjVqVQVWEUsrvWFPKn.png",
+      "region": "GB",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "ao-tennis-2": {
+      "file": "covers/ao-tennis-2.png",
+      "official_title": "AO Tennis 2",
+      "source_url": "https://vulcan.dl.playstation.net/img/cfn/113077zKmM0_BTrHtajhtubzthq4LowiOJMy-swoapwB0r_w-hc8USTCCPNSCtAMOhfi62XdxEUQx-S4MbYfIEsv1Yo0m0y6.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "astro-bot": {
+      "file": "covers/astro-bot.png",
+      "official_title": "ASTRO BOT",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202406/0500/8f15268257b878597757fcc5f2c9545840867bc71fc863b1.png",
+      "region": "GB",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "bloodborne": {
+      "file": "covers/bloodborne.png",
+      "official_title": "Bloodborne™",
+      "source_url": "https://vulcan.dl.playstation.net/img/rnd/202011/0713/WSZqsrnejjt85wYmUqeBQvMQ.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "captain-tsubasa-rise-of-new-champions": {
+      "file": "covers/captain-tsubasa-rise-of-new-champions.png",
+      "official_title": "Captain Tsubasa: Rise of New Champions",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202006/2912/jSOjqUULHiTbCi0Ebrx2Jpyd.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "casual-sport-series-hockey": {
+      "file": "covers/casual-sport-series-hockey.png",
+      "official_title": "Casual Sport Series: Hockey",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202409/2014/c4aa6f24338a3fbfd437ad1dc067d301ab65dc10af6f32fc.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "cat-quest-iii": {
+      "file": "covers/cat-quest-iii.png",
+      "official_title": "Cat Quest III",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202405/2208/8f837f3450df1c9754b809401b235ac5279b1de5e44b8834.png",
+      "region": "GB",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "chivalry-2": {
+      "file": "covers/chivalry-2.png",
+      "official_title": "Chivalry 2 PS4 & PS5",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202209/2715/i4vcrW8jeHSTAg6yQTO5A1Z1.png",
+      "region": "GB",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "cocoon": {
+      "file": "covers/cocoon.png",
+      "official_title": "COCOON",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202308/0320/fed12c02b88caaa381a86621f27bf86eb167b50ebcf70866.png",
+      "region": "GB",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "crash-team-racing-nitro-fueled": {
+      "file": "covers/crash-team-racing-nitro-fueled.png",
+      "official_title": "Crash™ Team Racing Nitro-Fueled",
+      "source_url": "https://vulcan.dl.playstation.net/img/cfn/11307w1Vu0rTkl1oHzyJ85uOo8aFBXz3OBxG6_7oeN-ZBUjsLjCt0-a5BKrpzMUfI15w4hHupVLserGpxqzKYF-psWgHwAvi.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "crimson-desert": {
+      "file": "covers/crimson-desert.png",
+      "official_title": "Crimson Desert",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202508/2905/0a3fc6d3f858e52566fe0390b13387a29243ddeecc70293f.png",
+      "region": "GB",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "cyberpunk-2077": {
+      "file": "covers/cyberpunk-2077.png",
+      "official_title": "Cyberpunk 2077",
+      "source_url": "https://vulcan.dl.playstation.net/img/rnd/202012/0812/fzzJYaYRb4hE4GXlCfu9todW.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "days-gone": {
+      "file": "covers/days-gone.png",
+      "official_title": "Days Gone™",
+      "source_url": "https://vulcan.dl.playstation.net/img/rnd/202011/1204/wYL4v2r8uMQFvVTJlfuj8ICk.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "death-stranding": {
+      "file": "covers/death-stranding.png",
+      "official_title": "DEATH STRANDING",
+      "source_url": "https://vulcan.dl.playstation.net/img/rnd/202009/2921/gv3zCXO86biVUUY9ZdOWrsEU.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "destroy-all-humans-clone-carnage": {
+      "file": "covers/destroy-all-humans-clone-carnage.png",
+      "official_title": "Destroy All Humans! Clone Carnage",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202205/1312/SLcCiETLyeTipDYzscCDcxsr.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "devil-may-cry-5-special-edition": {
+      "file": "covers/devil-may-cry-5-special-edition.png",
+      "official_title": "Devil May Cry 5 Special Edition",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202009/1710/x1pMMUiM2ACngCH11x4hpQ0v.png",
+      "region": "ID",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "dirt-5": {
+      "file": "covers/dirt-5.png",
+      "official_title": "DIRT 5",
+      "source_url": "https://vulcan.dl.playstation.net/img/rnd/202010/2811/hXxL5yYfkbMBHDYDFlixHUky.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "disney-epic-mickey-rebrushed": {
+      "file": "covers/disney-epic-mickey-rebrushed.png",
+      "official_title": "Disney Epic Mickey: Rebrushed",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202406/0523/e79e84ba41dda3d77a825f98482dcb9921998f3eab730603.png",
+      "region": "GB",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "dragon-ball-xenoverse-2": {
+      "file": "covers/dragon-ball-xenoverse-2.png",
+      "official_title": "DRAGON BALL XENOVERSE 2",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202312/2115/2cc7f6d8037fa9602132a7c1ea29dd517aa7478f24df6b0e.png",
+      "region": "GB",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "dragon-ball-z-kakarot": {
+      "file": "covers/dragon-ball-z-kakarot.png",
+      "official_title": "DRAGON BALL Z: KAKAROT PS4&PS5",
+      "source_url": "https://vulcan.dl.playstation.net/img/cfn/11307kspagcrIeEFR-rDYTyfaZYY3Wj0v71swNMs8712M-_wC5DHw2-YIe_A9gjRT2SDnGabIxjqAoH0WI5JLvRmzSkb10iH.png",
+      "region": "ID",
+      "platforms": [
+        "PS5"
+      ]
+    },
+    "dragon-marked-for-death": {
+      "file": "covers/dragon-marked-for-death.png",
+      "official_title": "Dragon Marked For Death",
+      "source_url": "https://vulcan.dl.playstation.net/ap/rnd/202006/3012/ygQevnbgSK32A13fVwuhoK7E.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "dragon-quest-builders": {
+      "file": "covers/dragon-quest-builders.jpg",
+      "official_title": "DRAGON QUEST BUILDERS™",
+      "source_url": "https://apollo2.dl.playstation.net/cdn/EP0082/CUSA05170_00/KfW1mf6ZxGHNWWveKxKQoXxlbXeuFvuT.jpg",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    },
+    "dragon-quest-heroes": {
+      "file": "covers/dragon-quest-heroes.png",
+      "official_title": "DRAGON QUEST HEROES™",
+      "source_url": "https://apollo2.dl.playstation.net/cdn/EP0082/CUSA02694_00/KXqpYwXifLcaEhhAx8UAc9zsYR3GTu93.png",
+      "region": "GB",
+      "platforms": [
+        "PS4™"
+      ]
+    }
+  },
+  "official_titles": {
+    "crash-team-racing-nitro-fueled": "Crash™ Team Racing Nitro-Fueled",
+    "dragon-quest-builders": "DRAGON QUEST BUILDERS™",
+    "dragon-quest-heroes": "DRAGON QUEST HEROES™"
+  },
+  "not_found": [
+    "Ace Combat 7",
+    "All Star Fruit Racing",
+    "ARK: Survival Evolved",
+    "Assassin's Creed IV: Black Flag",
+    "Assassin's Creed Odyssey",
+    "Assassin's Creed Origins",
+    "Assassin's Creed Syndicate",
+    "Assassin's Creed Unity",
+    "Astro's Playroom",
+    "Atelier Ryza 3",
+    "Back 4 Blood",
+    "Borderlands 3",
+    "Borderlands: Game of the Year Edition",
+    "Borderlands: The Handsome Collection",
+    "Call of Duty: Modern Warfare 2",
+    "Call of Duty: Modern Warfare III",
+    "Call of Duty: WWII",
+    "Citadel: Forged with Fire",
+    "Demon Slayer: The Hinokami Chronicles",
+    "Detroit: Become Human",
+    "Digimon Story: Cyber Sleuth",
+    "Dragon Quest Heroes II",
+    "Dragon Quest XI",
+    "Earth Defense Force 5",
+    "Earth Defense Force 6",
+    "Earth Defense Force: Iron Rain",
+    "eFootball",
+    "Eiyuden Chronicle: Hundred Heroes",
+    "Everybody's Golf",
+    "Far Cry 3 Classic Edition",
+    "Far Cry 3: Blood Dragon",
+    "Far Cry 4",
+    "Far Cry 5",
+    "Far Cry 6",
+    "Far Cry New Dawn",
+    "Far Cry Primal",
+    "FC 25",
+    "FC 26",
+    "Final Fantasy XVI",
+    "For Honor",
+    "For the King II",
+    "Garfield Kart",
+    "Ghost of Tsushima",
+    "Ghost of Yotei",
+    "Goat Simulator",
+    "God Eater 3",
+    "God of War (2018)",
+    "God of War Ragnarök",
+    "Golf With Your Friends",
+    "Gran Turismo Sport",
+    "Granblue Fantasy Versus: Rising",
+    "Gravel",
+    "Gravity Rush 2",
+    "Grounded",
+    "GTA V",
+    "Harvest Moon: Light of Hope",
+    "Hitman: The Complete First Season",
+    "Hitman: World of Assassination",
+    "Hollow Knight: Voidheart Edition",
+    "Horizon Zero Dawn",
+    "Human: Fall Flat",
+    "Infamous First Light",
+    "Infamous Second Son",
+    "Infinity Strash: Dragon Quest The Adventure of Dai",
+    "It Takes Two",
+    "Just Cause 3",
+    "Just Dance 2021",
+    "Killing Floor 2",
+    "Killzone Shadow Fall",
+    "Kingdom Come: Deliverance",
+    "Kingdom Come: Deliverance II",
+    "Knack 2",
+    "Lara Croft and the Temple of Osiris",
+    "LEGO Batman 3: Beyond Gotham",
+    "LEGO City Undercover",
+    "LEGO DC Super-Villains",
+    "LEGO Horizon Adventures",
+    "LEGO Jurassic World",
+    "LEGO Marvel's Avengers",
+    "LEGO The Hobbit",
+    "LEGO Worlds",
+    "Lost Soul Aside",
+    "Mafia II",
+    "Mafia III",
+    "Mafia: Definitive Edition",
+    "Marvel's Spider-Man",
+    "Marvel's Spider-Man 2",
+    "Marvel's Spider-Man: Miles Morales",
+    "MediEvil",
+    "Melty Blood: Type Lumina",
+    "Monark",
+    "Monopoly",
+    "Monopoly Madness",
+    "Monster Hunter Rise",
+    "Monster Hunter Stories",
+    "Mortal Kombat 11",
+    "MotoGP 22",
+    "My Hero One's Justice 2",
+    "Naruto Ultimate Ninja Storm 4: Road to Boruto",
+    "Need for Speed Hot Pursuit",
+    "New Tales from the Borderlands",
+    "Nickelodeon All Star Brawl 2",
+    "Olympic Games Tokyo 2020",
+    "One Piece Pirate Warriors 4",
+    "Orcs Must Die! 3",
+    "Outlast 2",
+    "Pac-Man World Re-PAC",
+    "PAW Patrol",
+    "Plants vs. Zombies: Garden Warfare",
+    "Psychonauts 2",
+    "Ratchet & Clank Rift Apart",
+    "Rayman Legends",
+    "ReadySet Heroes",
+    "Red Dead Redemption 2",
+    "Resident Evil Village",
+    "Rise of the Tomb Raider",
+    "Sackboy: A Big Adventure",
+    "Samurai Warriors 5",
+    "Sekiro: Shadows Die Twice",
+    "Sengoku Basara 4",
+    "Shadow of the Colossus",
+    "Shadow of the Tomb Raider",
+    "Sniper Elite 3",
+    "Sonic Colors: Ultimate",
+    "Sonic X Shadow Generations",
+    "Story of Seasons: A Wonderful Life",
+    "Story of Seasons: Friends of Mineral Town",
+    "Stray",
+    "Tales from the Borderlands",
+    "Teenage Mutant Ninja Turtles: The Cowabunga Collection",
+    "The Crew 2",
+    "The King of Fighters XV",
+    "The Last Guardian",
+    "The Last of Us Part II",
+    "The Last of Us Remastered",
+    "The LEGO Movie",
+    "The LEGO Ninjago Movie",
+    "The Smurfs: Village Party",
+    "The Witcher 3: Wild Hunt",
+    "Tom Clancy's Ghost Recon Wildlands",
+    "Tomb Raider: Definitive Edition",
+    "Uncharted: Legacy of Thieves Collection",
+    "Unravel",
+    "Unravel Two",
+    "Victor Vran: Overkill Edition",
+    "Warhammer 40,000: Space Marine 2",
+    "Warriors: Abyss",
+    "Watch Dogs 2",
+    "Watch Dogs: Legion",
+    "WBSC eBASEBALL: Power Pros",
+    "WipEout Omega Collection",
+    "Wolfenstein II: The New Colossus",
+    "WWE 2K17"
+  ],
+  "download_errors": []
+}
