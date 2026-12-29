@@ -1,4 +1,4 @@
-"""PlayStation library: rak game PS4 dan PS5 di Streamlit, dengan gambar dari API RAWG."""
+"""PlayStation library: cover game diambil dari PlayStation Store."""
 import json
 import re
 import unicodedata
@@ -63,6 +63,60 @@ def load_images(_key):
     return {g["id"]: u for g, u in zip(GAMES, urls) if u}
 
 
+
+from urllib.parse import quote
+
+PSN_SEARCH = "https://store.playstation.com/store/api/chihiro/00_09_000/tumbler/{country}/en/999/{query}"
+
+
+def find_psn_image(game, country="US"):
+    """Return the best matching PlayStation Store image URL for a library title."""
+    title = re.sub(r" \(\d+\)$", "", game["t"])
+    url = PSN_SEARCH.format(country=country, query=quote(title))
+    try:
+        response = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+        response.raise_for_status()
+        payload = response.json()
+    except (requests.RequestException, ValueError):
+        return None
+
+    candidates = []
+    for item in payload.get("links", [])[:100]:
+        name = item.get("name")
+        if not name:
+            continue
+        image_url = next(
+            (image.get("url") for image in (item.get("images") or [])
+             if isinstance(image, dict) and image.get("url")),
+            None,
+        ) or item.get("image_url") or item.get("image")
+        if image_url and str(image_url).startswith("https://"):
+            score = similarity(title, name)
+            if score >= 0.35:
+                candidates.append((score, image_url))
+
+    if not candidates:
+        return ""
+    candidates.sort(key=lambda result: result[0], reverse=True)
+    return candidates[0][1]
+
+
+@st.cache_data(ttl="7d", show_spinner="Mengambil cover dari PlayStation Store…")
+def load_psn_images(game_rows):
+    results, failed = {}, []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {pool.submit(find_psn_image, game): game for game in game_rows}
+        for future, game in futures.items():
+            try:
+                image_url = future.result()
+            except Exception:
+                image_url = None
+            if image_url:
+                results[game["id"]] = image_url
+            elif image_url is None:
+                failed.append(game["t"])
+    return results, failed
+
 def api_key():
     try:
         return str(st.secrets.get("RAWG_API_KEY", "")).strip()
@@ -77,15 +131,22 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-images = {}
-key = api_key()
-if key:
-    try:
-        images = load_images(key)
-    except RawgError as error:
-        st.error(str(error))
-else:
-    st.info("Isi RAWG_API_KEY di Secrets untuk menampilkan gambar dari RAWG.")
+
+# PlayStation Store is the default cover source; no personal API key required.
+game_rows = [{"id": game["id"], "t": game["t"], "p": game["p"]} for game in GAMES]
+try:
+    images, failed_titles = load_psn_images(tuple(
+        (game["id"], game["t"], game["p"]) for game in game_rows
+    ))
+    if failed_titles:
+        st.warning(
+            f"{len(images)} cover ditemukan dari PlayStation Store. "
+            f"{len(failed_titles)} judul belum mendapat cover."
+        )
+except Exception as error:
+    images = {}
+    st.error(f"PlayStation Store tidak bisa dihubungi: {error}")
+
 
 data = json.dumps(images).replace("<", "\\u003c")
 components.html(PAGE.replace("/*COVERS*/{}", data, 1), height=900, scrolling=True)
